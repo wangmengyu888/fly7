@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>觉醒年代盲盒</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    overflow: hidden;
+  }
+  .card {
+    position: relative;
+    line-height: 0;
+    animation: reveal .5s ease-out;
+  }
+  .card img {
+    display: block;
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 12px;
+  }
+  .photo {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .6);
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: scale(.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: .72; }
+    50%      { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="photo" id="photo" alt="">
+  <img class="glow" id="glow" alt="" aria-hidden="true">
+</div>
+<script>
+  var images = [
+    "陈延年",
+    "李大钊",
+    "陈独秀",
+    "陈乔年",
+    "毛泽东",
+    "鲁迅"
+  ];
+  var picked = images[Math.floor(Math.random() * images.length)];
+  var photo = document.getElementById("photo");
+  var glow = document.getElementById("glow");
+  photo.src = encodeURI(picked + ".jpg");
+  photo.alt = picked;
+  glow.src = encodeURI("glow_" + picked + ".png");
+</script>
+</body>
+</html>
